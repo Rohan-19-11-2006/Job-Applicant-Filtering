@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResumeFilter</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none"
+          viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+          <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="logo-title">ResumeFilter</h1>
+        <p class="logo-sub">Upload PDF resumes, filter by skill &amp; experience</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container main-grid">
+
+    <!-- Left panel -->
+    <div class="left-panel">
+
+      <!-- Upload Card -->
+      <div class="card">
+        <h2 class="card-title">Upload Resumes</h2>
+
+        <div class="drop-zone" id="dropZone">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" class="upload-icon">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M16 12l-4-4m0 0l-4 4m4-4v12"/>
+          </svg>
+          <p class="drop-text">Drop PDF resumes here or <span class="link">click to browse</span></p>
+          <p class="drop-sub">Only .pdf files are accepted</p>
+          <input type="file" id="pdfInput" accept=".pdf" multiple hidden />
+        </div>
+
+        <div id="fileList" class="file-list hidden"></div>
+
+        <button class="btn btn-ghost btn-sm" id="clearBtn" style="display:none" onclick="clearAll()">
+          Clear all
+        </button>
+      </div>
+
+      <!-- Filter Card -->
+      <div class="card">
+        <h2 class="card-title">Filter Criteria</h2>
+
+        <div class="form-group">
+          <label class="form-label" for="skillInput">Required Skill</label>
+          <input class="form-input" id="skillInput" type="text"
+            placeholder="e.g. Python, React, Java" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="expInput">Minimum Experience (years)</label>
+          <input class="form-input" id="expInput" type="number" min="0" placeholder="e.g. 2" />
+        </div>
+
+        <button class="btn btn-primary btn-full" id="filterBtn" onclick="runFilter()" disabled>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          Filter Candidates
+        </button>
+      </div>
+    </div>
+
+    <!-- Right panel -->
+    <div class="card results-panel">
+      <h2 class="card-title">Results</h2>
+
+      <!-- Empty state -->
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+          </svg>
+        </div>
+        <p>Upload resumes and set filter criteria to see results</p>
+      </div>
+
+      <!-- Loading -->
+      <div id="loadingState" class="loading-state hidden">
+        <div class="spinner"></div>
+        <p>Processing resumes…</p>
+      </div>
+
+      <!-- Results -->
+      <div id="resultsState" class="hidden"></div>
+    </div>
+
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
